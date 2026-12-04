@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La teva botiga · Samarretes</title>
+<meta name="description" content="Botiga de samarretes. Tria la talla, prepara la comanda i t'ho confirmem per correu o WhatsApp.">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --paper:#faf6ef; --card:#fffdf9; --ink:#1f1a17; --muted:#6b625a; --line:#e3dbcf;
+  --accent:#c8472b; --accent-dark:#a53a22; --on-accent:#fff; --soft:#efe7da; --r:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{width:min(1100px,100% - 2rem);margin-inline:auto}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Avís de plantilla */
+.setup{background:#fff3c4;border-bottom:1px solid #e6d27a;padding:.7rem 1rem;font-size:.92rem;text-align:center}
+.setup code{background:#fff;padding:.05rem .35rem;border-radius:4px}
+
+/* Capçalera */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:1.1rem;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:640px){.top nav{display:none}}
+
+/* Botons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem 1.2rem;
+  border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);
+  font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.cartbtn{min-height:42px;padding:.4rem 1rem}
+.badge{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .35rem;border-radius:999px;background:var(--ink);color:#fff;font-size:.8rem}
+
+/* Hero */
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(2rem,5vw,3.5rem)}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.035em;max-width:14ch}
+.hero p.lead{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:46ch;color:var(--muted);margin:1.2rem 0 1.8rem}
+
+/* Productes */
+section{scroll-margin-top:80px}
+.block{padding:clamp(2rem,5vw,3.5rem) 0}
+.block>.wrap>h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.025em;margin-bottom:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--soft);aspect-ratio:1/1;display:grid;place-items:center}
+.pic svg,.pic img{width:84%;height:84%;object-fit:contain}
+.info{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.info h3{font-size:1.15rem;letter-spacing:-.01em}
+.price{font-weight:800;font-size:1.1rem;margin:0}
+.desc{margin:0;color:var(--muted);font-size:.95rem}
+.info label{font-size:.85rem;font-weight:600;margin-top:.4rem}
+select,input[type=text],input[type=email],textarea{width:100%;min-height:44px;padding:.55rem .75rem;border:1.5px solid #cfc5b6;border-radius:10px;
+  background:#fff;font:inherit;color:inherit}
+textarea{min-height:84px;resize:vertical}
+.info .btn{margin-top:auto}
+.info select{margin-top:.2rem}
+
+/* Passos */
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:.7rem}
+.steps strong{display:block;margin-bottom:.25rem}
+.steps span{color:var(--muted);font-size:.95rem}
+.about{max-width:62ch;font-size:1.08rem;white-space:pre-line}
+
+/* Peu */
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.92rem;color:var(--muted)}
+footer details{margin:.5rem 0;max-width:70ch}
+footer summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer details p{margin:.5rem 0 .8rem}
+
+/* Cistell */
+dialog{padding:0;border:0;border-radius:18px;width:min(580px,100% - 1rem);max-height:92vh;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(31,26,23,.55)}
+.sheet{padding:1.25rem 1.25rem 1.6rem}
+.sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.sheet h2{font-size:1.5rem;letter-spacing:-.02em}
+.close{min-width:44px;min-height:44px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;border-radius:50%}
+.close:hover{background:var(--soft)}
+#lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:1fr auto auto auto;gap:.6rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.line.empty{display:block;color:var(--muted);padding:1.2rem 0}
+.qty{display:flex;align-items:center;gap:.25rem}
+.qty button,.x{width:36px;height:36px;border-radius:50%;border:1.5px solid #cfc5b6;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.qty output{min-width:1.6rem;text-align:center;font-weight:700}
+.x{border-color:transparent;background:transparent;color:var(--muted)}
+.lt{font-weight:700;min-width:5rem;text-align:right}
+.totalrow{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;padding:.9rem 0 .2rem}
+.note{font-size:.88rem;color:var(--muted);margin:.2rem 0 1rem}
+form .f{margin-bottom:.9rem}
+form label,form legend{display:block;font-size:.88rem;font-weight:700;margin-bottom:.25rem}
+fieldset{border:0;padding:0;margin:0 0 .9rem}
+.radio{display:flex;gap:.6rem;align-items:flex-start;font-weight:400!important;font-size:.95rem!important;margin:.35rem 0!important}
+.radio input{margin-top:.35rem;accent-color:var(--accent)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400!important;font-size:.9rem!important}
+.check input{margin-top:.3rem;accent-color:var(--accent)}
+#result{margin-top:1.2rem;padding:1rem;background:#fff;border:1.5px solid var(--ink);border-radius:var(--r)}
+#result textarea{min-height:170px;font-size:.88rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;
+  font-size:.95rem;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (max-width:480px){.line{grid-template-columns:1fr auto;grid-template-areas:"a x" "q t"}.line>:nth-child(1){grid-area:a}.line>:nth-child(2){grid-area:q}.line>:nth-child(3){grid-area:t;text-align:right}.line>:nth-child(4){grid-area:x}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#productes">Salta als productes</a>
+
+<div id="setup" class="setup" hidden>
+  <strong>Mode plantilla.</strong> Canvia les teves dades a <code>CONFIG</code> i els productes a <code>PRODUCTS</code>
+  (al final d'aquest arxiu). Quan hagis canviat el correu, aquest avís desapareix sol.
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="brand">La teva botiga</a>
+    <nav aria-label="Principal">
+      <a href="#productes">Samarretes</a>
+      <a href="#com-comprar">Com comprar</a>
+      <a href="#sobre">Qui som</a>
+    </nav>
+    <button class="btn cartbtn" id="openCart" type="button" aria-haspopup="dialog">Cistell <span class="badge" id="count">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="eyebrow">Samarretes</p>
+      <h1 id="tagline">Samarretes pensades per durar.</h1>
+      <p class="lead" id="intro"></p>
+      <a class="btn primary" href="#productes">Veure les samarretes</a>
+    </div>
+  </section>
+
+  <section id="productes" class="block" aria-labelledby="h-productes">
+    <div class="wrap">
+      <h2 id="h-productes">Les samarretes</h2>
+      <div class="grid" id="grid"></div>
+      <noscript><p>Cal JavaScript per veure el catàleg i el cistell. Pots fer la comanda escrivint-nos directament per correu.</p></noscript>
+    </div>
+  </section>
+
+  <section id="com-comprar" class="block" aria-labelledby="h-com">
+    <div class="wrap">
+      <h2 id="h-com">Com comprar</h2>
+      <ol class="steps">
+        <li><strong>Tria</strong><span>Escull la samarreta i la talla i afegeix-la al cistell.</span></li>
+        <li><strong>Prepara la comanda</strong><span>Omple les teves dades i envia'ns la comanda per correu o WhatsApp.</span></li>
+        <li><strong>Confirmem i pagues</strong><span id="payText"></span></li>
+        <li><strong>Rebs la samarreta</strong><span id="shipText"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="sobre" class="block" aria-labelledby="h-sobre">
+    <div class="wrap">
+      <h2 id="h-sobre">Qui som</h2>
+      <p class="about" id="aboutText"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span id="copy"></span> · Web sense galetes ni rastrejadors.</p>
+    <details>
+      <summary>Avís legal</summary>
+      <p id="legalText"></p>
+    </details>
+    <details>
+      <summary>Privacitat</summary>
+      <p>Aquesta web no fa servir galetes, analítiques ni serveis de tercers. El cistell es guarda només al teu navegador.
+      Les dades del formulari no s'envien a cap servidor: només surten quan tu prems per enviar la comanda per correu o per WhatsApp,
+      i les fem servir únicament per gestionar-la. Si trien WhatsApp, el missatge passa pels servidors d'aquest servei.
+      Pots demanar-nos que n'esborrem les dades escrivint a <span class="mail"></span>.</p>
+    </details>
+    <details>
+      <summary>Devolucions i desistiment</summary>
+      <p id="returnsText"></p>
+    </details>
+  </div>
+</footer>
+
+<!-- Cistell i comanda -->
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <header>
+      <h2 id="cartTitle">El teu cistell</h2>
+      <button class="close" type="button" id="closeCart" aria-label="Tanca el cistell">✕</button>
+    </header>
+
+    <ul id="lines"></ul>
+    <div class="totalrow"><span>Total</span><span id="total">0,00 €</span></div>
+    <p class="note" id="shipNote"></p>
+
+    <form id="checkout" novalidate>
+      <div class="f"><label for="fName">Nom i cognoms</label>
+        <input id="fName" name="name" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="fContact">Correu o telèfon de contacte</label>
+        <input id="fContact" name="contact" type="text" autocomplete="email" required></div>
+      <fieldset>
+        <legend>Lliurament</legend>
+        <label class="radio"><input type="radio" name="delivery" value="pickup" checked><span id="optPickup"></span></label>
+        <label class="radio"><input type="radio" name="delivery" value="ship"><span id="optShip"></span></label>
+      </fieldset>
+      <div class="f" id="addrWrap" hidden><label for="fAddr">Adreça d'enviament</label>
+        <textarea id="fAddr" name="address" autocomplete="street-address"></textarea></div>
+      <div class="f"><label for="fNotes">Notes (opcional)</label>
+        <textarea id="fNotes" name="notes"></textarea></div>
+      <label class="check f"><input type="checkbox" id="fOk" required>
+        <span>Accepto que aquestes dades s'utilitzin només per gestionar la meva comanda.</span></label>
+      <button class="btn primary" type="submit" style="width:100%">Preparar la comanda</button>
+      <p class="note" style="margin-top:.7rem">Encara no has pagat res: et respondrem per confirmar disponibilitat i pagament.</p>
+    </form>
+
+    <div id="result" hidden aria-live="polite">
+      <strong>Gairebé fet!</strong> Envia'ns aquest missatge perquè ens arribi la comanda:
+      <div class="actions">
+        <a class="btn primary" id="sendMail" href="#">Obre el correu</a>
+        <a class="btn" id="sendWa" href="#" target="_blank" rel="noopener" hidden>Envia per WhatsApp</a>
+        <button class="btn" type="button" id="copyMsg">Copia el text</button>
+      </div>
+      <label for="msg" class="note">Si no s'obre el correu, copia aquest text i envia'l a <span class="mail"></span>:</label>
+      <textarea id="msg" readonly></textarea>
+      <p class="note">Quan ja ho hagis enviat, pots <button type="button" id="clearCart" class="btn" style="min-height:36px;padding:.2rem .8rem">buidar el cistell</button></p>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     CONFIGURACIÓ — edita només aquest bloc i el de PRODUCTS
+     ============================================================ -->
+<script>
+const CONFIG = {
+  shopName: "La teva botiga",
+  eyebrow: "Samarretes",
+  tagline: "Samarretes pensades per durar.",
+  intro: "Escriu aquí una frase curta sobre el teu projecte: què fas, per a qui, i què les fa diferents.",
+  email: "hola@exemple.cat",           // on t'arribaran les comandes
+  whatsapp: "",                         // opcional: prefix i número sense + ni espais (ex.: "34600123456")
+  currency: "EUR",
+  sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+  delivery: {
+    pickup: "Recollida en mà (gratuïta). Acordem lloc i hora.",
+    ship:   "Enviament a domicili (el cost te'l confirmem abans de pagar)."
+  },
+  payment: "Et confirmem la comanda i el total. Pagues per Bizum o transferència; fins que no ho fas no es reserva la samarreta.",
+  shipping: "Per recollida o per enviament, segons el que hagis triat.",
+  about: "Explica aquí qui ets, com s'han fet les samarretes (teixit, taller, certificacions) i què fas amb els beneficis.\nCom més clar ho expliquis, més confiança generaràs.",
+  legal: {
+    owner: "[Nom i cognoms o raó social]",
+    id: "[NIF/NIE]",
+    address: "[Adreça]"
+  },
+  returns: "Tens 14 dies naturals, des que reps la samarreta, per desistir de la compra sense haver de justificar-ho. Escriu-nos i t'expliquem com fer la devolució. [Revisa aquest text amb la teva gestoria.]"
+};
+
+const PRODUCTS = [
+  // color = color de la samarreta, ink = color del dibuix de mostra.
+  // Quan tinguis fotos: afegeix image: "fotos/nom.jpg" (puja-les al costat d'aquest arxiu).
+  { id: "s1", name: "Nom de la samarreta 1", price: 22, color: "#e9dfcb", ink: "#26231f", desc: "Descripció curta: teixit, tall, disseny." },
+  { id: "s2", name: "Nom de la samarreta 2", price: 22, color: "#26231f", ink: "#f2ead9", desc: "Descripció curta: teixit, tall, disseny." },
+  { id: "s3", name: "Nom de la samarreta 3", price: 24, color: "#c8472b", ink: "#fff3e6", desc: "Descripció curta: teixit, tall, disseny." },
+  { id: "s4", name: "Nom de la samarreta 4", price: 24, color: "#2f5d8a", ink: "#eaf2fa", desc: "Descripció curta: teixit, tall, disseny." }
+];
+</script>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const fmt = new Intl.NumberFormat("ca-ES", { style: "currency", currency: CONFIG.currency });
+  const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+  const KEY = "cistell-samarretes-v1";
+
+  /* ---------- Textos de la configuració ---------- */
+  document.title = CONFIG.shopName + " · Samarretes";
+  $("#brand").textContent = CONFIG.shopName;
+  $("#eyebrow").textContent = CONFIG.eyebrow;
+  $("#tagline").textContent = CONFIG.tagline;
+  $("#intro").textContent = CONFIG.intro;
+  $("#payText").textContent = CONFIG.payment;
+  $("#shipText").textContent = CONFIG.shipping;
+  $("#aboutText").textContent = CONFIG.about;
+  $("#optPickup").textContent = CONFIG.delivery.pickup;
+  $("#optShip").textContent = CONFIG.delivery.ship;
+  $("#shipNote").textContent = "L'enviament, si el tries, no està inclòs al total.";
+  $("#copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.shopName;
+  $("#legalText").textContent = "Titular: " + CONFIG.legal.owner + " · Identificació fiscal: " + CONFIG.legal.id +
+    " · Adreça: " + CONFIG.legal.address + " · Correu: " + CONFIG.email;
+  $("#returnsText").textContent = CONFIG.returns;
+  document.querySelectorAll(".mail").forEach(el => { el.textContent = CONFIG.email; });
+  if (/exemple\.cat$/i.test(CONFIG.email)) $("#setup").hidden = false;
+
+  /* ---------- Catàleg ---------- */
+  const shirtSVG = p => `
+    <svg viewBox="0 0 200 200" role="img" aria-label="${esc(p.name)}">
+      <path d="M70 20 L38 33 L6 72 L34 94 L52 80 L52 182 L148 182 L148 80 L166 94 L194 72 L162 33 L130 20 C124 36 76 36 70 20 Z"
+            fill="${esc(p.color)}" stroke="rgba(0,0,0,.22)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="100" cy="104" r="31" fill="none" stroke="${esc(p.ink)}" stroke-width="2.5" stroke-dasharray="4 6"/>
+      <text x="100" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="${esc(p.ink)}">disseny</text>
+    </svg>`;
+
+  $("#grid").innerHTML = PRODUCTS.map(p => `
+    <article class="card">
+      <div class="pic">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : shirtSVG(p)}</div>
+      <div class="info">
+        <h3>${esc(p.name)}</h3>
+        <p class="price">${fmt.format(p.price)}</p>
+        <p class="desc">${esc(p.desc || "")}</p>
+        <label for="size-${esc(p.id)}">Talla</label>
+        <select id="size-${esc(p.id)}">
+          <option value="">Tria talla</option>
+          ${CONFIG.sizes.map(s => `<option>${esc(s)}</option>`).join("")}
+        </select>
+        <button class="btn primary" type="button" data-add="${esc(p.id)}">Afegeix al cistell</button>
+      </div>
+    </article>`).join("");
+
+  /* ---------- Estat del cistell ---------- */
+  let cart = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (Array.isArray(raw)) cart = raw.filter(i => byId[i.id] && CONFIG.sizes.includes(i.size) && i.qty > 0);
+  } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+
+  let toastTimer;
+  function toast(t) {
+    const el = $("#toast");
+    el.textContent = t; el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("on"), 2400);
+  }
+
+  function add(id, size) {
+    const it = cart.find(i => i.id === id && i.size === size);
+    if (it) it.qty = Math.min(20, it.qty + 1); else cart.push({ id, size, qty: 1 });
+    save(); renderCart();
+    toast(`Afegida: ${byId[id].name} (${size})`);
+  }
+
+  const total = () => cart.reduce((a, i) => a + byId[i.id].price * i.qty, 0);
+
+  function renderCart() {
+    const n = cart.reduce((a, i) => a + i.qty, 0);
+    $("#count").textContent = n;
+    $("#openCart").setAttribute("aria-label", `Cistell, ${n} ${n === 1 ? "article" : "articles"}`);
+    $("#result").hidden = true;
+    $("#total").textContent = fmt.format(total());
+    const empty = cart.length === 0;
+    $("#checkout").hidden = empty;
+    $("#shipNote").hidden = empty;
+    $("#lines").innerHTML = empty
+      ? '<li class="line empty">El cistell és buit. Tria una samarreta!</li>'
+      : cart.map((i, idx) => {
+          const p = byId[i.id];
+          return `<li class="line">
+            <div><strong>${esc(p.name)}</strong><br><span class="muted">Talla ${esc(i.size)} · ${fmt.format(p.price)}</span></div>
+            <div class="qty">
+              <button type="button" data-q="-1" data-i="${idx}" aria-label="Treu-ne una unitat">−</button>
+              <output aria-label="Unitats">${i.qty}</output>
+              <button type="button" data-q="1" data-i="${idx}" aria-label="Afegeix-ne una unitat">+</button>
+            </div>
+            <div class="lt">${fmt.format(p.price * i.qty)}</div>
+            <button class="x" type="button" data-rm="${idx}" aria-label="Elimina ${esc(p.name)} talla ${esc(i.size)}">✕</button>
+          </li>`;
+        }).join("");
+  }
+
+  /* ---------- Esdeveniments ---------- */
+  const dlg = $("#cart");
+  $("#openCart").addEventListener("click", () => dlg.showModal());
+  $("#closeCart").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  $("#grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-add]");
+    if (!b) return;
+    const sel = $("select", b.closest(".card"));
+    if (!sel.value) { toast("Tria primer una talla"); sel.focus(); return; }
+    add(b.dataset.add, sel.value);
+    sel.value = "";
+  });
+
+  $("#lines").addEventListener("click", e => {
+    const q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]");
+    if (q) {
+      const it = cart[+q.dataset.i]; if (!it) return;
+      it.qty += +q.dataset.q;
+      if (it.qty < 1) cart.splice(+q.dataset.i, 1);
+      it.qty = Math.min(20, it.qty);
+    } else if (rm) {
+      cart.splice(+rm.dataset.rm, 1);
+    } else return;
+    save(); renderCart();
+  });
+
+  const form = $("#checkout");
+  form.addEventListener("change", e => {
+    if (e.target.name === "delivery") {
+      const ship = e.target.value === "ship";
+      $("#addrWrap").hidden = !ship;
+      $("#fAddr").required = ship;
+    }
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const fd = new FormData(form);
+    const ship = fd.get("delivery") === "ship";
+    const lines = cart.map(i => {
+      const p = byId[i.id];
+      return `- ${i.qty} × ${p.name} (talla ${i.size}) — ${fmt.format(p.price * i.qty)}`;
+    });
+    const msg = [
+      "Hola! Vull fer aquesta comanda:", "",
+      ...lines, "",
+      `Total: ${fmt.format(total())}${ship ? " (+ enviament)" : ""}`, "",
+      `Nom: ${fd.get("name")}`,
+      `Contacte: ${fd.get("contact")}`,
+      `Lliurament: ${ship ? "Enviament a domicili" : "Recollida en mà"}`,
+      ...(ship ? [`Adreça: ${fd.get("address")}`] : []),
+      ...(String(fd.get("notes") || "").trim() ? [`Notes: ${fd.get("notes")}`] : []),
+      "", "Gràcies!"
+    ].join("\n");
+
+    $("#msg").value = msg;
+    $("#sendMail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Comanda de samarretes")}&body=${encodeURIComponent(msg)}`;
+    const wa = $("#sendWa");
+    if (CONFIG.whatsapp) { wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; wa.hidden = false; }
+    else wa.hidden = true;
+    $("#result").hidden = false;
+    $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  $("#copyMsg").addEventListener("click", async () => {
+    const ta = $("#msg");
+    try { await navigator.clipboard.writeText(ta.value); toast("Text copiat"); }
+    catch (e) { ta.focus(); ta.select(); toast("Selecciona i copia el text"); }
+  });
+
+  $("#clearCart").addEventListener("click", () => {
+    cart = []; save(); renderCart(); form.reset();
+    $("#addrWrap").hidden = true; $("#fAddr").required = false;
+    dlg.close(); toast("Cistell buit");
+  });
+
+  renderCart();
+})();
+</script>
+</body>
+</html>
